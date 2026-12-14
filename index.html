@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>緣來Ru's 流月運勢</title>
-<meta name="description" content="緣來Ru's 命理工作室 — 輸入生辰，查看你的八字本月流月運勢">
+<title>緣來Ru's 命理工作室</title>
+<meta name="description" content="緣來Ru's 命理工作室 — 個人命盤、本月流月運勢與一對一預約諮詢">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -88,13 +88,22 @@ button.ghost{font:inherit;border:1px solid var(--line);background:transparent;co
 .cat b{font-family:"Noto Serif TC",serif;color:var(--accent);font-size:17px}
 .cat p{margin:0}
 .note{font-size:13px;color:var(--muted);text-align:center;margin-top:16px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
-.mode-btn{font:inherit;color:var(--ink);text-align:center;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:76px}
-.mode-btn b{display:block;font-family:"Noto Serif TC",serif;font-size:17px}
-.mode-btn span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45}
-.mode-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.mode-btn[aria-pressed="true"] span{color:inherit;opacity:.85}
-.mode-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 首頁：關於我＋三個選擇鍵 */
+.about h2{color:var(--accent);margin-bottom:10px}
+.about p{margin:0 0 12px;text-align:justify}
+.about .about-end{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--gold-soft);text-align:center;
+  font-family:"Noto Serif TC",serif;line-height:1.7}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.choice{display:block;text-decoration:none;color:var(--ink);text-align:center;background:var(--paper);border:1px solid var(--gold);
+  border-radius:14px;padding:16px 10px;box-shadow:var(--shadow)}
+.choice b{display:block;font-family:"Noto Serif TC",serif;font-size:18px;color:var(--accent)}
+.choice span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.choice:hover,.choice:focus-visible{background:var(--accent);border-color:var(--accent)}
+.choice:hover b,.choice:hover span,.choice:focus-visible b,.choice:focus-visible span{color:var(--accent-ink)}
+.choice:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:520px){.choices{grid-template-columns:1fr}}
+.back{display:inline-block;color:var(--accent);text-decoration:none;font-weight:700;font-size:15px;padding:6px 0}
+.dm-emoji{font-size:56px;line-height:1.2}
 .switch{font:inherit;font-weight:700;width:100%;min-height:48px;margin-top:18px;cursor:pointer;color:var(--accent);background:var(--paper);border:1px solid var(--accent);border-radius:12px}
 .switch:disabled{opacity:.55;cursor:wait}
 .pillar .hg{font-size:11.5px;color:var(--muted);margin-top:2px}
@@ -116,8 +125,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px}
 a.btn.primary{background:var(--accent);color:var(--accent-ink);letter-spacing:.15em;margin-top:16px}
 a.btn.ghost{border:1px solid var(--line);color:var(--ink);flex:none;font-size:14px}
 .promo{border-color:var(--gold)}
-/* 個人化的報名提醒只跟著查詢結果出現 */
-.wrap:has(#result[hidden]) #cta{display:none}
 .prices{list-style:none;margin:0;padding:0}
 .prices li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .prices li:last-child{border-bottom:0}
@@ -147,17 +154,28 @@ a.btn.ghost{border:1px solid var(--line);color:var(--ink);flex:none;font-size:14
 <div class="wrap">
   <header>
     <h1 class="brand">緣來Ru's<small>命理工作室</small></h1>
-    <div class="month-badge" id="monthBadge">
+    <div class="month-badge" id="monthBadge" hidden>
       <b id="mLabel">本月流月運勢</b>
       <span id="mRange">載入中…</span>
     </div>
   </header>
 
-  <div class="modes no-print" role="group" aria-label="選擇查詢項目">
-    <button type="button" class="mode-btn" data-mode="month" aria-pressed="true"><b>本月流月運勢</b><span>事業、財運、感情、健康與開運提醒</span></button>
-    <button type="button" class="mode-btn" data-mode="chart" aria-pressed="false"><b>個人命盤</b><span>排出四柱八字，看看你的性格</span></button>
-  </div>
+  <section id="home">
+    <article class="card about">
+      <h2>緣來Ru's命理工作室｜關於我</h2>
+      <p>本業從事醫療的我，始終相信助人是一件有意義的事。因生活中的種種際遇與因緣，讓我踏上八字命理的學習之路。從自身經歷，到身邊親友的命盤印證，逐漸發現八字命理不只是了解命運的工具，更能幫助我們認識自己、看見盲點，找到面對人生的方向。</p>
+      <p>「緣來」，是一份相遇的緣分；「命理」，則是一份理解與陪伴。無論身處事業、感情或人生的十字路口，Ru老師希望以專業與初心，陪你看懂命盤、釐清方向。</p>
+      <p class="about-end"><strong>人生路上若一時迷惘，別忘了，還有Ru老師，陪你了解命盤、導航未來。</strong></p>
+    </article>
+    <nav class="choices no-print" aria-label="選擇服務">
+      <a class="choice" href="#chart"><b>個人命盤</b><span>看看你的日主與性格</span></a>
+      <a class="choice" href="#month"><b>本月流月運勢</b><span>事業、財運、感情、健康</span></a>
+      <a class="choice" href="#book"><b>預約諮詢</b><span>一對一諮詢方案與報名</span></a>
+    </nav>
+  </section>
 
+  <section id="query" hidden>
+  <a class="back no-print" href="#">← 回首頁</a>
   <form class="card no-print" id="form" novalidate>
     <h2>輸入你的生辰</h2>
     <p class="hint" id="formHint"></p>
@@ -221,7 +239,8 @@ a.btn.ghost{border:1px solid var(--line);color:var(--ink);flex:none;font-size:14
 
     <div class="card" id="chartCard" hidden>
       <div class="fortune-top">
-        <div class="ss">你的性格</div>
+        <div class="dm-emoji" id="pEmoji" aria-hidden="true"></div>
+        <div class="ss">你的日主</div>
         <div class="gz" id="pTitle"></div>
       </div>
       <div class="cat"><b>性格優點</b><p id="pGood"></p></div>
@@ -247,18 +266,24 @@ a.btn.ghost{border:1px solid var(--line);color:var(--ink);flex:none;font-size:14
           <dt><span class="dot good"></span>順心日</dt><dd id="dGood" class="dates"></dd>
           <dt><span class="dot caution"></span>留意日</dt><dd id="dCaution" class="dates"></dd>
         </dl>
-        <p class="luck-tip">幸運色、方位依你命盤的喜用五行（<span id="lEl"></span>）推算。順心日適合洽談、約會、做決定；留意日宜放慢腳步、多包容。</p>
+        <p class="luck-tip">順心日適合洽談、約會、做決定；留意日宜放慢腳步、多包容。</p>
       </div>
       <p class="note">以上是依緣來Ru's工作室盤論推算，僅供參考。</p>
     </div>
 
     <button class="switch no-print" id="switchMode" type="button"></button>
 
+    <div class="card promo no-print">
+      <p class="cta" id="cta"></p>
+      <a class="btn primary" href="#book">預約諮詢</a>
+    </div>
+  </section>
   </section>
 
+  <section id="book" hidden>
+  <a class="back no-print" href="#">← 回首頁</a>
   <div class="card promo" id="plans">
-    <h2>一對一諮詢方案</h2>
-    <p class="cta" id="cta" hidden></p>
+    <h2>諮詢方案</h2>
     <p class="hint">由緣來Ru's 一對一詳批，有任何問題歡迎諮詢。</p>
     <ul class="prices">
       <li><div><b>單一問題諮詢（約 30 分鐘）</b><span>只想問一件事</span></div><strong>600 元</strong></li>
@@ -266,8 +291,9 @@ a.btn.ghost{border:1px solid var(--line);color:var(--ink);flex:none;font-size:14
       <li><div><b>2027 流年導航</b><span>舊雨新知／全年可問</span></div><strong>1,200 元</strong></li>
       <li class="combo"><div><b>命盤地圖＋2027 流年導航</b><span>排盤流年／全年可問</span></div><strong>2,800 元</strong></li>
     </ul>
-    <a class="btn primary" id="formLink" target="_blank" rel="noopener" hidden>填寫報名表單</a>
+    <a class="btn primary" id="formLink" target="_blank" rel="noopener" hidden>報名連結：填寫報名表單</a>
   </div>
+  </section>
 
   <div class="card ig">
     <span class="ig-icon" aria-hidden="true"></span>
@@ -347,21 +373,30 @@ const MODES = {
   month: { hint: "本站僅提供「當月」流月運勢；每月節氣交替後即可查詢新的月份。", button: "查看本月運勢", consent: "流月運勢", other: "chart", switchTo: "也看看我的個人命盤與性格" },
   chart: { hint: "排出你的四柱八字，簡單看看與生俱來的性格。", button: "查看個人命盤", consent: "個人命盤", other: "month", switchTo: "也看看我的本月流月運勢" }
 };
-let mode = "month", lastBody = null;
+let mode = "month", lastBody = null, keepResult = false;
 function setMode(next) {
   mode = next;
   const c = MODES[mode];
-  document.querySelectorAll(".mode-btn").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
   $("#formHint").textContent = c.hint;
   $("#submit").textContent = c.button;
   $("#consentUse").textContent = c.consent;
-  $("#monthBadge").hidden = mode !== "month";
 }
-setMode("month");
-document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => {
-  setMode(b.dataset.mode);
-  $("#result").hidden = true; $("#form").hidden = false; $("#err").textContent = "";
-}));
+
+// 三個頁面以網址 # 切換（首頁、#chart／#month 查詢、#book 預約諮詢），手機返回鍵也能回上一頁
+function route() {
+  const v = location.hash.slice(1);
+  const view = MODES[v] ? "query" : v === "book" ? "book" : "home";
+  ["home", "query", "book"].forEach(id => { $("#" + id).hidden = id !== view; });
+  $("#monthBadge").hidden = v !== "month";
+  if (view === "query") {
+    setMode(v);
+    if (!keepResult) { $("#result").hidden = true; $("#form").hidden = false; $("#err").textContent = ""; }
+  }
+  keepResult = false;
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
 
 async function query(body) {
   const err = $("#err"), btn = $("#submit"), sw = $("#switchMode");
@@ -378,7 +413,10 @@ async function query(body) {
   }
 }
 $("#switchMode").addEventListener("click", () => {
+  // 先切換查詢項目再送出；網址的 # 變更事件稍後才觸發，屆時保留這次結果
+  keepResult = true;
   setMode(MODES[mode].other);
+  location.hash = mode;
   query(lastBody);
 });
 
@@ -404,13 +442,14 @@ function render(r) {
   const pl = $("#pillars"); pl.style.setProperty("--n", r.pillars.length);
   pl.innerHTML = r.pillars.map(p => `<div class="pillar"><div class="t">${p.title}</div><div class="ss">${p.sg}</div>
     <div class="gz">${wx(p.gz[0])}<br>${wx(p.gz[1])}</div>${mode === "chart" && p.hg ? `<div class="hg">藏干 ${p.hg.join(" ")}</div>` : ""}<div class="ny">${p.ny}</div></div>`).join("");
-  $("#facts").innerHTML = [
-    `日主 ${r.dayMaster}`,
-    r.strong ? "身強（喜食傷、財、官殺）" : "身弱（喜印、比劫）",
-    r.lack.length ? `五行缺 ${r.lack.join("、")}` : "五行俱全",
-    ...(mode === "chart" && r.mhk ? [`馬 ${r.mhk.馬}・花 ${r.mhk.花}・庫 ${r.mhk.庫}`] : [])
-  ].map(x => `<li>${x}</li>`).join("");
+  const strength = r.strong ? "身強（喜食傷、財、官殺）" : "身弱（喜印、比劫）";
+  // 個人命盤只列日主、身強弱、歲數、星座；流月運勢另列五行
+  $("#facts").innerHTML = (mode === "chart"
+    ? [`日主 ${r.dayMaster}`, strength, ...(r.birth.age ? [`虛歲 ${r.birth.age} 歲`] : []), ...(r.birth.star ? [r.birth.star] : [])]
+    : [`日主 ${r.dayMaster}`, strength, r.lack.length ? `五行缺 ${r.lack.join("、")}` : "五行俱全"]
+  ).map(x => `<li>${x}</li>`).join("");
   const max = Math.max(...Object.values(r.wuxing), 1);
+  $("#wxbar").hidden = mode === "chart";
   $("#wxbar").innerHTML = Object.entries(r.wuxing).map(([k, v]) =>
     `<div class="wx-${k}"><i style="opacity:${v ? .25 + .75 * v / max : .12}"></i>${k} ${v}</div>`).join("");
 
@@ -420,10 +459,11 @@ function render(r) {
   $("#switchMode").textContent = MODES[mode].switchTo;
   if (showChart) {
     const p = r.personality;
+    $("#pEmoji").textContent = p.emoji || "";
     $("#pTitle").textContent = p.title;
     $("#pGood").textContent = p.good;
     $("#pCare").textContent = p.care;
-    $("#pTrait").textContent = p.strength + p.mhk;
+    $("#pTrait").textContent = p.strength;
   }
   $("#cta").textContent = r.cta || "";
   $("#cta").hidden = !r.cta;
@@ -452,7 +492,6 @@ function render(r) {
     $("#lColor").textContent = r.lucky.colors;
     $("#lDir").textContent = r.lucky.directions;
     $("#lNum").textContent = r.lucky.numbers;
-    $("#lEl").textContent = r.lucky.elements.join("、");
     const chips = (el, list) => {
       el.innerHTML = "";
       list.forEach(ymd => {
